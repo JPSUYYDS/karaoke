@@ -1,0 +1,219 @@
+.wrap {
+  min-height: 100vh;
+  padding: 120rpx 48rpx 80rpx;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.brand-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.logo {
+  display: flex;
+  align-items: flex-end;
+  height: 96rpx;
+  margin-bottom: 40rpx;
+}
+
+.logo-bar {
+  width: 16rpx;
+  border-radius: 8rpx;
+  background: linear-gradient(180deg, #ff5c78 0%, #ff3b5c 100%);
+  margin-right: 12rpx;
+}
+
+.b1 {
+  height: 48rpx;
+}
+
+.b2 {
+  height: 96rpx;
+}
+
+.b3 {
+  height: 68rpx;
+}
+
+.title {
+  font-size: 68rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+}
+
+.subtitle {
+  margin-top: 18rpx;
+  font-size: 27rpx;
+  color: var(--fg-sub, #948e9f);
+  line-height: 1.6;
+}
+
+.feature-list {
+  margin-top: 80rpx;
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 26rpx;
+}
+
+.dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #ff3b5c;
+  margin: 16rpx 18rpx 0 0;
+  flex-shrink: 0;
+}
+
+.feature-text {
+  font-size: 25rpx;
+  color: #a9a3b4;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.action-area {
+  margin-top: auto;
+  padding-top: 80rpx;
+}
+
+.second {
+  margin-top: 22rpx;
+}
+
+.error-text {
+  display: block;
+  margin-top: 24rpx;
+  font-size: 23rpx;
+  color: var(--accent-text);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.hint {
+  display: block;
+  margin-top: 36rpx;
+  font-size: 20rpx;
+  color: #5f5a6b;
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* ---------- 登录后补全资料 ---------- */
+.setup-title {
+  font-size: 56rpx;
+}
+
+.setup-card {
+  margin-top: 88rpx;
+}
+
+.avatar-row {
+  display: flex;
+  align-items: center;
+  padding: 34rpx 32rpx;
+  border-radius: 28rpx;
+  background: var(--bg-card);
+  border: 1rpx solid var(--border);
+}
+
+.avatar-wrap {
+  position: relative;
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-soft);
+}
+
+.avatar-img {
+  width: 128rpx;
+  height: 128rpx;
+}
+
+.avatar-initial {
+  font-size: 52rpx;
+  font-weight: 600;
+  color: var(--fg-sub);
+}
+
+/* 透明覆盖层：微信头像选择只能靠 button 触发 */
+.avatar-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 128rpx;
+  height: 128rpx;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  opacity: 0;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar-tip {
+  margin-left: 28rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.avatar-title {
+  font-size: 28rpx;
+  color: var(--fg);
+}
+
+.avatar-sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--fg-sub);
+}
+
+.field {
+  margin-top: 24rpx;
+  padding: 26rpx 32rpx;
+  border-radius: 28rpx;
+  background: var(--bg-card);
+  border: 1rpx solid var(--border);
+}
+
+.field-label {
+  display: block;
+  font-size: 22rpx;
+  color: var(--fg-sub);
+}
+
+.field-input {
+  margin-top: 14rpx;
+  font-size: 32rpx;
+  color: var(--fg);
+}
+
+.field-ph {
+  color: var(--fg-muted, #7d7789);
+}
+
+.setup-submit {
+  margin-top: 44rpx;
+}
+
+.skip {
+  display: block;
+  margin-top: 30rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--fg-muted, #7d7789);
+}

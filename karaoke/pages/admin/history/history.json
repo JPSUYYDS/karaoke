@@ -1,0 +1,5 @@
+{
+  "navigationBarTitleText": "历史点歌",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 80
+}

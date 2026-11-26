@@ -1,0 +1,23 @@
+{
+  "name": "karaoke-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "爱乐之朋 · 大厅点歌小程序服务端",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node scripts/migrate.js",
+    "check": "node scripts/check.js"
+  },
+  "dependencies": {
+    "@fastify/cors": "^10.0.1",
+    "@fastify/jwt": "^9.0.1",
+    "dotenv": "^16.4.5",
+    "fastify": "^5.0.0",
+    "pg": "^8.13.0"
+  }
+}

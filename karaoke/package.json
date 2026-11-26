@@ -1,0 +1,7 @@
+{
+  "name": "karaoke-miniprogram",
+  "version": "2.0.0",
+  "description": "爱乐之朋 · 大厅点歌小程序（自建服务端版，无 npm 依赖）",
+  "private": true,
+  "dependencies": {}
+}

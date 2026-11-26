@@ -1,0 +1,110 @@
+<view class="page-body {{themeClass}}">
+  <view class="head">
+    <view class="grow">
+      <text class="head-title">用户管理</text>
+      <text class="head-sub">共 {{total}} 位用户 · {{adminCount}} 位管理员</text>
+    </view>
+  </view>
+
+  <view class="search">
+    <input
+      class="search-input"
+      value="{{keyword}}"
+      placeholder="搜索昵称 / openid"
+      placeholder-class="search-ph"
+      confirm-type="search"
+      bindinput="onKeyword"
+    />
+    <text class="search-clear" wx:if="{{keyword}}" bindtap="onClearKeyword">清除</text>
+  </view>
+
+  <view class="batch-card" wx:if="{{isSuperAdmin}}">
+    <view class="batch-head">
+      <text class="batch-title">统一设置每日点歌次数</text>
+      <text class="batch-sub">一键应用到全部普通用户，并作为新用户默认额度</text>
+    </view>
+    <view class="batch-body">
+      <view class="stepper">
+        <view class="step" hover-class="step-hover" data-delta="{{-1}}" bindtap="onBatchDelta">−</view>
+        <text class="quota-value">{{batchQuota}}</text>
+        <view class="step" hover-class="step-hover" data-delta="{{1}}" bindtap="onBatchDelta">＋</view>
+      </view>
+      <button class="btn btn-primary batch-btn" bindtap="onApplyBatch" loading="{{batchBusy}}">应用到全部用户</button>
+    </view>
+  </view>
+
+  <view class="empty-block" wx:if="{{loading}}">正在加载用户…</view>
+  <view class="empty-block" wx:elif="{{errorText}}">{{errorText}}</view>
+  <view class="empty-block" wx:elif="{{users.length === 0}}">{{keyword ? '没有匹配的用户' : '还没有用户登录过'}}</view>
+
+  <view class="user" wx:for="{{users}}" wx:key="id">
+    <view class="user-top">
+      <view class="avatar {{item.isAdmin ? 'avatar-admin' : ''}}">
+        <image class="avatar-img" wx:if="{{item.avatarUrl}}" src="{{item.avatarUrl}}" mode="aspectFill"></image>
+        <text class="avatar-text" wx:else>{{item.initial}}</text>
+      </view>
+      <view class="grow">
+        <view class="name-line">
+          <text class="name ellipsis">{{item.nickname}}</text>
+          <text class="pill pill-gold" wx:if="{{item.isAdmin}}">管理员</text>
+          <text class="pill pill-red" wx:if="{{item.banned}}">已限制</text>
+          <text class="pill pill-gray" wx:if="{{item.isMe}}">我</text>
+        </view>
+        <text class="joined">加入于 {{item.joined}}</text>
+      </view>
+    </view>
+
+    <view class="user-ops">
+      <view class="quota-box">
+        <text class="quota-label">每日额度</text>
+        <view class="stepper">
+          <view class="step" hover-class="step-hover" data-id="{{item.id}}" data-quota="{{item.quota}}" data-delta="{{-1}}" bindtap="onQuota">−</view>
+          <text class="quota-value">{{item.quota}}</text>
+          <view class="step" hover-class="step-hover" data-id="{{item.id}}" data-quota="{{item.quota}}" data-delta="{{1}}" bindtap="onQuota">＋</view>
+        </view>
+      </view>
+      <view class="op-group">
+        <text class="op op-self" wx:if="{{item.isMe}}">当前账号</text>
+        <text class="op op-lock" wx:elif="{{item.isSuper}}">受保护</text>
+        <block wx:else>
+          <view
+            class="op"
+            hover-class="op-hover"
+            hover-stay-time="80"
+            data-id="{{item.id}}"
+            data-banned="{{item.banned}}"
+            data-nickname="{{item.nickname}}"
+            bindtap="onToggleBan"
+          >{{item.banned ? '解除限制' : '限制点歌'}}</view>
+          <view
+            class="op {{item.isAdmin ? 'op-warn' : 'op-gold'}}"
+            hover-class="op-hover"
+            hover-stay-time="80"
+            data-id="{{item.id}}"
+            data-isadmin="{{item.isAdmin}}"
+            data-isme="{{item.isMe}}"
+            data-nickname="{{item.nickname}}"
+            bindtap="onToggleRole"
+          >{{item.isAdmin ? '取消管理员' : '设为管理员'}}</view>
+        </block>
+      </view>
+    </view>
+
+    <view class="user-danger" wx:if="{{!item.isMe && !item.isSuper}}">
+      <view
+        class="op op-danger"
+        hover-class="op-hover"
+        hover-stay-time="80"
+        data-id="{{item.id}}"
+        data-nickname="{{item.nickname}}"
+        bindtap="onDeleteUser"
+      >删除该用户</view>
+    </view>
+  </view>
+
+  <view class="foot-tip">额度范围 0–50 次/天，设为 0 表示当天不能点歌</view>
+</view>
+
+<modal id="g-modal" themeClass="{{themeClass}}" />
+
+<tab-bar tabs="{{tabsBar}}" current="users" theme="admin" themeClass="{{themeClass}}"></tab-bar>

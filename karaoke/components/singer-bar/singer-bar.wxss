@@ -1,0 +1,87 @@
+.bar {
+  margin-top: 20rpx;
+}
+
+.bar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14rpx;
+}
+
+.bar-label {
+  font-size: 22rpx;
+  color: var(--fg-sub);
+  letter-spacing: 1rpx;
+}
+
+.bar-hint {
+  font-size: 20rpx;
+  color: var(--fg-muted);
+}
+
+.bar-scroll {
+  white-space: nowrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: top;
+  max-width: 300rpx;
+  height: 72rpx;
+  box-sizing: border-box;
+  margin-right: 14rpx;
+  padding: 0 22rpx;
+  border-radius: 999rpx;
+  background: var(--surface-soft);
+  border: 1rpx solid var(--border);
+  color: var(--fg-sub);
+  font-size: 24rpx;
+  line-height: 72rpx;
+}
+
+.chip-on {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.chip-avatar {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.chip-initial {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 12rpx;
+  border-radius: 50%;
+  background: var(--bg-card);
+  color: var(--fg-sub);
+  font-size: 20rpx;
+  text-align: center;
+  line-height: 40rpx;
+  flex-shrink: 0;
+}
+
+.chip-name {
+  max-width: 150rpx;
+  line-height: 72rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip-sub {
+  margin-left: 10rpx;
+  font-size: 19rpx;
+  line-height: 72rpx;
+  opacity: 0.65;
+  white-space: nowrap;
+}

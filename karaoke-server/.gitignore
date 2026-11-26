@@ -1,0 +1,8 @@
+node_modules/
+.env
+*.log
+.DS_Store
+
+# 本地跑出来的运行时目录（容器里是 /app/uploads，宿主机数据在 DATA_DIR）
+uploads/
+data/

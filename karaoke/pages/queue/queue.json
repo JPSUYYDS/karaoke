@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "大厅队列",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "tab-bar": "/components/tab-bar/tab-bar"
+  }
+}

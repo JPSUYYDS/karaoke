@@ -1,0 +1,301 @@
+.head {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0 26rpx;
+}
+
+.head-title {
+  display: block;
+  font-size: 42rpx;
+  font-weight: 600;
+}
+
+.head-sub {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--fg-muted);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+  height: 80rpx;
+  padding: 0 26rpx;
+  border-radius: 999rpx;
+  background: var(--bg-input);
+  border: 1rpx solid var(--border);
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: var(--fg);
+}
+
+.search-ph {
+  color: var(--fg-muted);
+}
+
+.search-clear {
+  font-size: 24rpx;
+  color: var(--accent-text);
+  padding-left: 16rpx;
+}
+
+.batch-card {
+  margin-bottom: 24rpx;
+  padding: 26rpx;
+  border-radius: 24rpx;
+  background: var(--bg-card);
+  border: 1rpx solid rgba(255, 59, 92, 0.22);
+}
+
+.batch-head {
+  display: flex;
+  flex-direction: column;
+}
+
+.batch-title {
+  font-size: 27rpx;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.batch-sub {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: var(--fg-muted);
+}
+
+.batch-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22rpx;
+}
+
+.batch-btn {
+  flex: 1;
+  margin-left: 24rpx;
+  height: 68rpx;
+  font-size: 26rpx;
+}
+
+.user {
+  padding: 26rpx;
+  margin-bottom: 18rpx;
+  border-radius: 24rpx;
+  background: var(--bg-card);
+  border: 1rpx solid var(--border);
+}
+
+.user-top {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #4d7cff 0%, #7b5cff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 22rpx;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.avatar-admin {
+  background: linear-gradient(140deg, #ffb340 0%, #ff3b5c 100%);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.avatar-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.name-line {
+  display: flex;
+  align-items: center;
+}
+
+.name {
+  font-size: 30rpx;
+  font-weight: 500;
+  max-width: 240rpx;
+  margin-right: 12rpx;
+}
+
+.pill {
+  margin-right: 10rpx;
+}
+
+.joined {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  color: var(--fg-muted);
+}
+
+.user-ops {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx solid var(--border);
+}
+
+.user-danger {
+  margin-top: 18rpx;
+}
+
+.user-danger .op-danger {
+  width: 100%;
+  margin-left: 0;
+  height: 60rpx;
+  min-height: 60rpx;
+}
+
+.quota-box {
+  display: flex;
+  align-items: center;
+}
+
+.quota-label {
+  font-size: 22rpx;
+  color: var(--fg-muted);
+  margin-right: 16rpx;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+}
+
+.step {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  background: var(--surface-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #c9c3d2;
+  position: relative;
+}
+
+.step::after {
+  content: '';
+  position: absolute;
+  left: -8rpx;
+  right: -8rpx;
+  top: -8rpx;
+  bottom: -8rpx;
+}
+
+.step-hover {
+  opacity: 0.6;
+}
+
+.quota-value {
+  min-width: 60rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.op-group {
+  display: flex;
+  align-items: center;
+}
+
+/* 点击热区：原来 8rpx 上下 padding + 21rpx 字 ≈ 45rpx（22px），
+   远小于微信建议的 88rpx（44px），手指基本点不中，表现为「点了没反应」。
+   改为定高 68rpx + 左右 26rpx，并把热区用 ::after 再向外扩 10rpx。 */
+.op {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60rpx;
+  min-height: 60rpx;
+  padding: 0 22rpx;
+  margin-left: 14rpx;
+  border-radius: 999rpx;
+  font-size: 23rpx;
+  line-height: 1;
+  white-space: nowrap;
+  color: #c9c3d2;
+  border: 1rpx solid var(--border);
+  background: var(--surface-soft);
+}
+
+/* 在视觉尺寸不变的前提下把可点区域向外扩一圈 */
+.op::after {
+  content: '';
+  position: absolute;
+  left: -6rpx;
+  right: -6rpx;
+  top: -10rpx;
+  bottom: -10rpx;
+}
+
+/* 按下立刻有反馈，用户能确认「这次点中了」 */
+.op-hover {
+  opacity: 0.6;
+  transform: scale(0.97);
+}
+
+.op-warn {
+  color: var(--accent-text);
+  border-color: rgba(255, 59, 92, 0.35);
+}
+
+/* 自己那一行：不可点的占位标签，避免误以为能改自己 */
+.op-self {
+  color: var(--fg-muted);
+  border-style: dashed;
+  background: transparent;
+}
+
+/* 超级管理员：任何人都不能在界面上操作，只能改服务器 ADMIN_OPENIDS */
+.op-lock {
+  color: var(--gold-text);
+  border-color: rgba(255, 179, 64, 0.35);
+  border-style: dashed;
+  background: transparent;
+}
+
+.op-gold {
+  color: var(--gold-text);
+  border-color: rgba(255, 179, 64, 0.35);
+}
+
+/* 删除用户：红色描边 + 浅红底，与其他描边按钮风格统一，仍明确危险操作 */
+.op-danger {
+  color: #ff5b6e;
+  border-color: rgba(255, 91, 110, 0.45);
+  background: rgba(255, 91, 110, 0.12);
+}
+
+.foot-tip {
+  margin-top: 28rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: #5f5a6b;
+}
+

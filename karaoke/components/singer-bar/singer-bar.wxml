@@ -1,0 +1,25 @@
+<view class="bar" wx:if="{{decorated.length > 0}}">
+  <view class="bar-head">
+    <text class="bar-label">{{label}}</text>
+    <text class="bar-hint">{{value ? '点一下可以换人' : '不选则由现场安排'}}</text>
+  </view>
+
+  <scroll-view class="bar-scroll" scroll-x show-scrollbar="{{false}}">
+    <view class="chip {{value ? '' : 'chip-on'}}" bindtap="onPickAny">
+      <text class="chip-name">任意歌手</text>
+      <text class="chip-sub">现场安排</text>
+    </view>
+    <view
+      class="chip {{value === item.ownerId ? 'chip-on' : ''}}"
+      wx:for="{{decorated}}"
+      wx:key="ownerId"
+      data-id="{{item.ownerId}}"
+      bindtap="onPick"
+    >
+      <image class="chip-avatar" wx:if="{{item.avatarUrl}}" src="{{item.avatarUrl}}" mode="aspectFill"></image>
+      <text class="chip-initial" wx:else>{{item.initial}}</text>
+      <text class="chip-name ellipsis">{{item.nickname}}</text>
+      <text class="chip-sub">{{item.songCount}} 首</text>
+    </view>
+  </scroll-view>
+</view>

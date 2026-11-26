@@ -1,0 +1,82 @@
+<view class="wrap {{themeClass}}">
+  <block wx:if="{{!setupMode}}">
+    <view class="brand-area">
+      <view class="logo">
+        <view class="logo-bar b1"></view>
+        <view class="logo-bar b2"></view>
+        <view class="logo-bar b3"></view>
+      </view>
+      <text class="title">今夜点歌</text>
+      <text class="subtitle">扫码入座，把想唱的歌交给舞台</text>
+    </view>
+
+    <view class="feature-list">
+      <view class="feature">
+        <view class="dot"></view>
+        <text class="feature-text">全场共享一个队列，实时看到排到第几首</text>
+      </view>
+      <view class="feature">
+        <view class="dot"></view>
+        <text class="feature-text">每人每天有限额，公平轮到每一位客人</text>
+      </view>
+      <view class="feature">
+        <view class="dot"></view>
+        <text class="feature-text">现场主持人可随时切歌、置顶与暂停点歌</text>
+      </view>
+    </view>
+
+    <view class="action-area">
+      <button class="btn btn-primary" bindtap="onWechat" loading="{{busy === 'wechat'}}" disabled="{{!!busy}}">
+        微信一键登录
+      </button>
+      <text class="error-text" wx:if="{{errorText}}">{{errorText}}</text>
+      <text class="hint">首次登录会先让你填一个昵称和头像，方便主持人叫号。</text>
+    </view>
+  </block>
+
+  <!-- 登录后引导一步：用微信头像 + 微信昵称，确认后进主页 -->
+  <block wx:else>
+    <view class="brand-area">
+      <text class="title setup-title">完善一下资料</text>
+      <text class="subtitle">主持人叫号、大厅队列都会显示这个名字</text>
+    </view>
+
+    <view class="setup-card">
+      <view class="avatar-row">
+        <view class="avatar-wrap">
+          <image class="avatar-img" wx:if="{{setupPreview}}" src="{{setupPreview}}" mode="aspectFill"></image>
+          <text class="avatar-initial" wx:else>{{setupInitial}}</text>
+          <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar"></button>
+        </view>
+        <view class="avatar-tip">
+          <text class="avatar-title">头像</text>
+          <text class="avatar-sub">点头像，可直接用微信头像</text>
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="field-label">昵称</text>
+        <input
+          class="field-input"
+          type="nickname"
+          value="{{setupNickname}}"
+          placeholder="点这里可一键填入微信昵称"
+          placeholder-class="field-ph"
+          maxlength="24"
+          bindinput="onNicknameInput"
+        />
+      </view>
+
+      <text class="error-text" wx:if="{{errorText}}">{{errorText}}</text>
+
+      <button
+        class="btn btn-primary setup-submit"
+        bindtap="saveSetup"
+        loading="{{setupSaving}}"
+        disabled="{{setupUploading || setupSaving}}"
+      >{{setupUploading ? '头像上传中…' : '保存并进入'}}</button>
+
+      <text class="skip" bindtap="skipSetup">先跳过，之后再在「我的」里设置</text>
+    </view>
+  </block>
+</view>

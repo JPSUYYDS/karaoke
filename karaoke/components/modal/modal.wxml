@@ -1,0 +1,11 @@
+<view class="modal-mask {{themeClass}}" wx:if="{{visible}}" catchtouchmove="noop" bindtap="onMaskTap">
+  <view class="modal-box" catchtap="noop">
+    <text class="modal-title" wx:if="{{title}}">{{title}}</text>
+    <text class="modal-content" wx:if="{{content}}">{{content}}</text>
+    <view class="modal-actions">
+      <view class="modal-btn modal-btn-cancel" wx:if="{{showCancel}}" bindtap="onCancel">{{cancelText}}</view>
+      <view class="modal-divider" wx:if="{{showCancel}}"></view>
+      <view class="modal-btn modal-btn-confirm {{danger ? 'modal-btn-danger' : ''}}" bindtap="onConfirm">{{confirmText}}</view>
+    </view>
+  </view>
+</view>

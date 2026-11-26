@@ -1,0 +1,77 @@
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: rgba(22, 18, 26, 0.96);
+  border-top: 1rpx solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(20rpx);
+}
+
+/* 亮色主题 */
+.tabbar.theme-light {
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1rpx solid rgba(31, 28, 38, 0.08);
+}
+
+/* 暖橙主题 */
+.tabbar.theme-warm {
+  background: rgba(36, 26, 20, 0.96);
+  border-top: 1rpx solid rgba(255, 255, 255, 0.07);
+}
+
+/* 墨蓝主题 */
+.tabbar.theme-blue {
+  background: rgba(22, 27, 38, 0.96);
+  border-top: 1rpx solid rgba(255, 255, 255, 0.07);
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10rpx 0;
+}
+
+.indicator {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: transparent;
+  margin-bottom: 8rpx;
+}
+
+.label {
+  font-size: 24rpx;
+  line-height: 1.2;
+  text-align: center;
+  color: #7d7789;
+}
+
+.tab-on .indicator {
+  background: #ff3b5c;
+}
+
+.tab-on .label {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* 亮色主题下：文字深色，选中态深色 */
+.tabbar.theme-light .label {
+  color: #8b8597;
+}
+
+.tabbar.theme-light .tab-on .label {
+  color: #1f1c26;
+}
+
+.tab-admin.tab-on .indicator {
+  background: #ffb340;
+}

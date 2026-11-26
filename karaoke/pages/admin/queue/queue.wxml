@@ -1,0 +1,70 @@
+<view class="page-body {{themeClass}}">
+  <view class="head">
+    <view class="grow">
+      <text class="head-title">队列管控</text>
+      <text class="head-sub">{{waiting.length}} 首待唱 · {{closed ? '点歌已暂停' : '点歌开放中'}}</text>
+    </view>
+    <view class="state-dot {{closed ? 'dot-off' : 'dot-on'}}"></view>
+  </view>
+
+  <view class="empty-block" wx:if="{{loading}}">正在同步队列…</view>
+  <view class="empty-block" wx:elif="{{errorText}}">{{errorText}}</view>
+
+  <block wx:else>
+    <view class="now-card">
+      <view class="now-top">
+        <text class="now-label">当前播放</text>
+        <text class="now-since" wx:if="{{nowPlaying}}">{{nowPlaying.since}} 开始</text>
+      </view>
+      <text class="now-title" wx:if="{{nowPlaying}}">{{nowPlaying.title}}</text>
+      <text class="now-idle" wx:else>台上暂无歌曲</text>
+      <text class="now-sub" wx:if="{{nowPlaying}}">{{nowPlaying.artist}} · {{nowPlaying.singer}} 点唱{{nowPlaying.singerName ? ' · ' + nowPlaying.singerName + ' 演唱' : ''}}</text>
+      <view class="now-remark" wx:if="{{nowPlaying.remark}}">
+        <text class="now-remark-label">观众留言</text>
+        <text class="now-remark-text">「{{nowPlaying.remark}}」</text>
+      </view>
+      <button class="btn btn-primary now-btn" disabled="{{!nowPlaying && waiting.length === 0}}" bindtap="onAdvance" loading="{{busy === 'advance'}}">切到下一首</button>
+    </view>
+
+    <view class="list-head">
+      <text class="section-title">待唱队列</text>
+      <text class="muted">置顶后自动排到第一位</text>
+    </view>
+
+    <view class="empty-block" wx:if="{{waiting.length === 0}}">队列里还没有待唱歌曲</view>
+
+    <view class="item" wx:for="{{waiting}}" wx:key="id">
+      <text class="order">{{item.order}}</text>
+      <view class="grow">
+        <view class="title-line">
+          <view class="scroll-wrap item-title-wrap">
+            <text class="scroll-track {{item.titleScroll ? 'scroll-on' : ''}}">{{item.title}}</text>
+          </view>
+          <text class="pill pill-gold" wx:if="{{item.pinned}}">已置顶</text>
+          <text class="pill pill-red" wx:if="{{item.singerMissing}}">歌单未收录</text>
+        </view>
+        <view class="item-sub">
+          <view class="scroll-wrap">
+            <text class="scroll-track {{item.subScroll ? 'scroll-on' : ''}}">{{item.singerName ? item.singerName + ' 演唱 · ' : ''}}{{item.artist}} · {{item.singer}}</text>
+          </view>
+        </view>
+        <view class="item-time">
+          <text class="ellipsis">{{item.waitText}}</text>
+        </view>
+        <text class="item-remark" wx:if="{{item.remark}}">「{{item.remark}}」</text>
+      </view>
+      <view class="ops">
+        <view class="op" data-id="{{item.id}}" bindtap="onPin">置顶</view>
+        <view class="op op-danger" data-id="{{item.id}}" data-title="{{item.title}}" bindtap="onRemove">移除</view>
+      </view>
+    </view>
+
+    <view class="bottom-ops">
+      <button class="btn btn-ghost half" bindtap="onToggleSinging">{{closed ? '恢复点歌' : '暂停点歌'}}</button>
+      <button class="btn btn-ghost half" bindtap="onClear" loading="{{busy === 'clear'}}">清空队列</button>
+    </view>
+  </block>
+</view>
+
+<tab-bar tabs="{{tabsBar}}" current="queue" theme="admin" themeClass="{{themeClass}}"></tab-bar>
+<modal id="g-modal" themeClass="{{themeClass}}" />

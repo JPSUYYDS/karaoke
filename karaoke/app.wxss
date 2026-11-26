@@ -1,0 +1,211 @@
+page {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  --bg: #100d12;
+  --bg-card: #1a1620;
+  --bg-input: #1a1620;
+  --fg: #f6f4f8;
+  --fg-sub: #948e9f;
+  --fg-muted: #7d7789;
+  --accent: #ff3b5c;
+  --accent-deep: #e02a4c;                       /* 按钮实底：配白字对比度 4.6:1 达标 */
+  --accent-soft: rgba(255, 59, 92, 0.16);
+  --accent-text: #ff8fa3;                       /* 深色底上的强调文字，比 #ff7a90 更亮更清晰 */
+  --on-accent: #ffffff;                         /* 主按钮文字 */
+  --gold: #ffb340;
+  --gold-soft: rgba(255, 179, 64, 0.1);
+  --gold-text: #ffcf7a;                         /* 金色文字提亮，改善可读性 */
+  --border: rgba(255, 255, 255, 0.07);
+  --tab-bg: rgba(22, 18, 26, 0.96);
+  --surface-soft: rgba(255, 255, 255, 0.06);
+  --now-card-bg: linear-gradient(120deg, #2a1a24 0%, #1c1620 70%);
+}
+
+/* 亮色主题 */
+.theme-light {
+  --bg: #f6f5f9;
+  --bg-card: #ffffff;
+  --bg-input: #ffffff;
+  --fg: #1f1c26;
+  --fg-sub: #6b6676;
+  --fg-muted: #8b8597;
+  --accent: #ff3b5c;
+  --accent-deep: #e02c4a;
+  --accent-soft: rgba(255, 59, 92, 0.1);
+  --accent-text: #d81f3e;                       /* 亮色底上强调文字，用更深粉保证对比度 */
+  --on-accent: #ffffff;
+  --gold: #f08c00;
+  --gold-soft: rgba(240, 140, 0, 0.1);
+  --gold-text: #b56a00;                         /* 亮色底上金色文字加深 */
+  --border: rgba(31, 28, 38, 0.08);
+  --tab-bg: rgba(255, 255, 255, 0.96);
+  --surface-soft: rgba(31, 28, 38, 0.06);
+  --now-card-bg: linear-gradient(120deg, #ffe8ec 0%, #fff1f4 70%);
+}
+
+/* 暖橙主题 */
+.theme-warm {
+  --bg: #191310;
+  --bg-card: #241a14;
+  --bg-input: #241a14;
+  --fg: #fbf3ea;
+  --fg-sub: #a99a8a;
+  --fg-muted: #8f8172;
+  --accent: #ff7a3d;
+  --accent-deep: #f0601f;
+  --accent-soft: rgba(255, 122, 61, 0.16);
+  --accent-text: #ffa270;
+  --on-accent: #ffffff;
+  --gold: #ffb340;
+  --gold-soft: rgba(255, 179, 64, 0.12);
+  --gold-text: #ffcf7a;
+  --border: rgba(255, 255, 255, 0.07);
+  --tab-bg: rgba(36, 26, 20, 0.96);
+  --surface-soft: rgba(255, 255, 255, 0.06);
+  --now-card-bg: linear-gradient(120deg, #3a221a 0%, #241a14 70%);
+}
+
+/* 墨蓝主题 */
+.theme-blue {
+  --bg: #0d1117;
+  --bg-card: #161b26;
+  --bg-input: #161b26;
+  --fg: #e8eef7;
+  --fg-sub: #93a0b5;
+  --fg-muted: #718096;
+  --accent: #3b82f6;
+  --accent-deep: #2f6fdc;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-text: #8ab4ff;
+  --on-accent: #ffffff;
+  --gold: #f0b429;
+  --gold-soft: rgba(240, 180, 41, 0.12);
+  --gold-text: #ffd470;
+  --border: rgba(255, 255, 255, 0.07);
+  --tab-bg: rgba(22, 27, 38, 0.96);
+  --surface-soft: rgba(255, 255, 255, 0.06);
+  --now-card-bg: linear-gradient(120deg, #16203a 0%, #161b26 70%);
+}
+
+view,
+text,
+input,
+textarea,
+button,
+scroll-view {
+  box-sizing: border-box;
+}
+
+.page-body {
+  min-height: 100vh;
+  padding: 24rpx 32rpx 180rpx;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1rpx solid var(--border);
+  border-radius: 24rpx;
+  padding: 28rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.muted {
+  color: var(--fg-sub);
+  font-size: 24rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  border: none;
+}
+
+.btn::after {
+  border: none;
+}
+
+.btn-primary {
+  background: var(--accent-deep);
+  color: var(--on-accent);
+}
+
+.btn-primary[disabled] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  opacity: 0.7;
+}
+
+.btn-ghost {
+  background: var(--surface-soft);
+  color: var(--fg);
+  border: 1rpx solid var(--border);
+}
+
+.pill {
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pill-red {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.pill-gold {
+  background: var(--gold-soft);
+  color: var(--gold-text);
+}
+
+.pill-gray {
+  background: var(--surface-soft);
+  color: var(--fg-sub);
+}
+
+.empty-block {
+  padding: 80rpx 0;
+  text-align: center;
+  color: var(--fg-muted);
+  font-size: 26rpx;
+}

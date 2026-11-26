@@ -1,0 +1,158 @@
+<view class="page-body {{themeClass}}">
+  <view class="empty-block" wx:if="{{loading && !nickname}}">正在读取…</view>
+  <view class="empty-block" wx:elif="{{errorText}}">{{errorText}}</view>
+
+  <block wx:else>
+    <view class="profile">
+      <view class="avatar">
+        <image class="avatar-img" wx:if="{{avatarUrl}}" src="{{avatarUrl}}" mode="aspectFill"></image>
+        <text class="avatar-text" wx:else>{{initial}}</text>
+        <button class="avatar-picker" bindtap="openEdit"></button>
+      </view>
+      <view class="grow">
+        <view class="name-line">
+          <text class="name">{{nickname}}</text>
+          <text class="pill pill-gold" wx:if="{{isAdmin}}">超级管理员</text>
+        </view>
+        <text class="join-text">今晚已唱 {{totalCount}} 首 · 今日剩 {{remaining}} 次</text>
+      </view>
+      <view class="edit-entry" bindtap="openEdit">编辑资料</view>
+    </view>
+
+    <view class="stat-row">
+      <view class="stat">
+        <text class="stat-num">{{remaining}}</text>
+        <text class="stat-label">今日剩余</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat">
+        <text class="stat-num">{{quota}}</text>
+        <text class="stat-label">每日额度</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat stat-link" bindtap="gotoDone">
+        <text class="stat-num">{{totalCount}}</text>
+        <text class="stat-label">累计已唱</text>
+      </view>
+    </view>
+
+    <view class="tip-card" wx:if="{{tipWechatQrcode || tipPayQrcode}}">
+      <view class="tip-head">
+        <text class="tip-title">打赏支持</text>
+        <text class="tip-sub">喜欢今晚的演出？扫码支持一下</text>
+      </view>
+      <view class="tip-list">
+        <view class="tip-cell" wx:if="{{tipWechatQrcode}}">
+          <image class="tip-qr" src="{{tipWechatQrcode}}" mode="aspectFit" data-url="{{tipWechatQrcode}}" bindtap="previewTipQrcode"></image>
+          <text class="tip-qr-label">加微信</text>
+        </view>
+        <view class="tip-cell" wx:if="{{tipPayQrcode}}">
+          <image class="tip-qr" src="{{tipPayQrcode}}" mode="aspectFit" data-url="{{tipPayQrcode}}" bindtap="previewTipQrcode"></image>
+          <text class="tip-qr-label">收款打赏</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="admin-card" wx:if="{{isAdmin}}" bindtap="goAdmin">
+      <view class="admin-mark"></view>
+      <view class="grow">
+        <text class="admin-title">管理台</text>
+        <text class="admin-sub">曲库 / 队列 / 用户 / 数据</text>
+      </view>
+      <text class="admin-arrow">进入 ›</text>
+    </view>
+
+    <view class="theme-card">
+      <view class="theme-head">
+        <text class="theme-title">皮肤</text>
+        <text class="theme-current">{{currentThemeLabel}}</text>
+      </view>
+      <view class="theme-list">
+        <view
+          class="theme-item {{themeKey === item.key ? 'theme-item-on' : ''}}"
+          wx:for="{{themes}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          bindtap="onTheme"
+        >
+          <view class="theme-swatch {{item.className}}"></view>
+          <text class="theme-label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="tab-row">
+      <view
+        class="tab-cell {{tab === item.key ? 'tab-cell-on' : ''}}"
+        wx:for="{{tabs}}"
+        wx:key="key"
+        data-tab="{{item.key}}"
+        bindtap="onTab"
+      >{{item.label}}</view>
+    </view>
+
+    <view class="empty-block" wx:if="{{items.length === 0}}">
+      {{tab === 'waiting' ? '还没有在排队，去点一首吧' : '这里还空着'}}
+    </view>
+
+    <view class="item" wx:for="{{items}}" wx:key="id">
+      <view class="grow">
+        <view class="item-line">
+          <text class="item-title ellipsis">{{item.title}}</text>
+        </view>
+        <text class="item-sub">{{item.singerName ? item.singerName + ' 演唱 · ' : ''}}{{item.artist}} · {{item.timeText}}</text>
+        <text class="item-remark" wx:if="{{item.remark}}">「{{item.remark}}」</text>
+      </view>
+      <view class="item-action">
+        <text class="pill {{item.stateClass}}" wx:if="{{item.stateText}}">{{item.stateText}}</text>
+        <view
+          class="item-btn item-btn-cancel"
+          wx:if="{{tab === 'waiting' && item.status === 'waiting'}}"
+          data-id="{{item.id}}"
+          data-title="{{item.title}}"
+          bindtap="onCancel"
+        >取消</view>
+        <view
+          class="item-btn item-btn-again"
+          wx:if="{{tab === 'done' || tab === 'cancelled'}}"
+          data-id="{{item.id}}"
+          data-title="{{item.title}}"
+          data-songid="{{item.songId}}"
+          data-sourceid="{{item.sourceId}}"
+          data-artist="{{item.artist}}"
+          bindtap="onRequeue"
+        >再唱一遍</view>
+      </view>
+    </view>
+
+    <view class="signout" bindtap="onSignOut">退出登录</view>
+  </block>
+
+  <view class="mask" wx:if="{{editMode}}" bindtap="closeEdit"></view>
+  <view class="edit-panel" wx:if="{{editMode}}">
+    <view class="edit-title">编辑资料</view>
+    <view class="edit-avatar-row">
+      <view class="avatar">
+        <image class="avatar-img" wx:if="{{editAvatarUrl}}" src="{{editAvatarUrl}}" mode="aspectFill"></image>
+        <text class="avatar-text" wx:else>{{initial}}</text>
+        <button class="avatar-picker" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar"></button>
+      </view>
+      <text class="edit-avatar-tip">点击头像更换</text>
+    </view>
+    <input
+      class="edit-input"
+      type="nickname"
+      value="{{editNickname}}"
+      placeholder="输入昵称"
+      placeholder-class="search-ph"
+      bindinput="onEditNickname"
+    />
+    <view class="edit-actions">
+      <button class="btn btn-ghost" bindtap="closeEdit">取消</button>
+      <button class="btn btn-primary" bindtap="saveProfile" loading="{{saving}}">保存</button>
+    </view>
+  </view>
+</view>
+
+<tab-bar tabs="{{tabsBar}}" current="mine" theme="user" themeClass="{{themeClass}}"></tab-bar>
+<modal id="g-modal" themeClass="{{themeClass}}" />

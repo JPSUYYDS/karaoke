@@ -1,0 +1,109 @@
+<view class="page-body {{themeClass}}">
+  <view class="head">
+    <view class="grow">
+      <text class="head-title">历史点歌</text>
+      <text class="head-sub">共 {{total}} 条记录</text>
+    </view>
+  </view>
+
+  <!-- 日期范围查询 -->
+  <view class="date-row">
+    <picker mode="date" value="{{startDate}}" end="{{today}}" bindchange="onStartDate">
+      <view class="date-picker">
+        <text class="date-label">从</text>
+        <text class="date-value">{{startDate || '不限'}}</text>
+      </view>
+    </picker>
+    <text class="date-sep">—</text>
+    <picker mode="date" value="{{endDate}}" end="{{today}}" bindchange="onEndDate">
+      <view class="date-picker">
+        <text class="date-label">到</text>
+        <text class="date-value">{{endDate || '不限'}}</text>
+      </view>
+    </picker>
+    <view class="date-clear" wx:if="{{startDate || endDate}}" bindtap="clearDate">清除</view>
+  </view>
+
+  <!-- 用户 / 歌曲搜索 -->
+  <view class="search">
+    <input
+      class="search-input"
+      value="{{user}}"
+      placeholder="按点歌人搜索"
+      placeholder-class="search-ph"
+      confirm-type="search"
+      bindinput="onUserInput"
+    />
+    <text class="search-clear" wx:if="{{user}}" bindtap="onClearUser">清除</text>
+  </view>
+  <view class="search">
+    <input
+      class="search-input"
+      value="{{song}}"
+      placeholder="按歌名 / 歌手搜索"
+      placeholder-class="search-ph"
+      confirm-type="search"
+      bindinput="onSongInput"
+    />
+    <text class="search-clear" wx:if="{{song}}" bindtap="onClearSong">清除</text>
+  </view>
+
+  <!-- 状态筛选 -->
+  <scroll-view class="filter" scroll-x show-scrollbar="{{false}}">
+    <view
+      class="filter-chip {{filter === 'all' ? 'filter-chip-on' : ''}}"
+      data-filter="all"
+      bindtap="onFilter"
+    >全部</view>
+    <view
+      class="filter-chip {{filter === 'singing' ? 'filter-chip-on' : ''}}"
+      data-filter="singing"
+      bindtap="onFilter"
+    >正在唱</view>
+    <view
+      class="filter-chip {{filter === 'waiting' ? 'filter-chip-on' : ''}}"
+      data-filter="waiting"
+      bindtap="onFilter"
+    >待唱</view>
+    <view
+      class="filter-chip {{filter === 'done' ? 'filter-chip-on' : ''}}"
+      data-filter="done"
+      bindtap="onFilter"
+    >已唱完</view>
+    <view
+      class="filter-chip {{filter === 'cancelled' ? 'filter-chip-on' : ''}}"
+      data-filter="cancelled"
+      bindtap="onFilter"
+    >已取消</view>
+  </scroll-view>
+
+  <view class="empty-block" wx:if="{{loading}}">正在读取历史点歌…</view>
+  <view class="empty-block" wx:elif="{{errorText}}">{{errorText}}</view>
+  <view class="empty-block" wx:elif="{{filteredItems.length === 0}}">没有符合条件的点歌记录</view>
+
+  <view
+    class="item"
+    wx:for="{{filteredItems}}"
+    wx:key="id"
+  >
+    <view class="grow">
+      <view class="title-line">
+        <text class="item-title ellipsis">{{item.title}}</text>
+        <text class="pill {{item.statusCls}}">{{item.statusLabel}}</text>
+      </view>
+      <text class="item-sub ellipsis">{{item.artist}} · {{item.singer}} 点{{item.singerName ? ' · ' + item.singerName + ' 演唱' : ''}}</text>
+      <text class="item-remark" wx:if="{{item.remark}}">「{{item.remark}}」</text>
+    </view>
+    <view class="time-col">
+      <text class="time-clock">{{item.timeText}}</text>
+      <text class="time-date">{{item.dateText}}</text>
+    </view>
+  </view>
+
+  <view class="load-more" wx:if="{{!loading && filteredItems.length > 0}}">
+    {{loadingMore ? '加载中…' : (noMore ? '已到底' : '上拉加载更多')}}
+  </view>
+</view>
+
+<tab-bar tabs="{{tabsBar}}" current="home" theme="admin" themeClass="{{themeClass}}"></tab-bar>
+<modal id="g-modal" themeClass="{{themeClass}}" />

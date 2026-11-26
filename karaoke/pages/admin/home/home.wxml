@@ -1,0 +1,150 @@
+<view class="page-body {{themeClass}}">
+  <view class="head">
+    <view class="grow">
+      <view class="role-line">
+        <text class="role-badge">超级管理员</text>
+      </view>
+      <text class="head-title">控制台</text>
+      <text class="head-sub">{{nickname}} · 全场运营状态一目了然</text>
+    </view>
+    <view class="switch-entry" bindtap="goUserView">用户端 ›</view>
+  </view>
+
+  <view class="empty-block" wx:if="{{loading}}">正在读取运营数据…</view>
+  <view class="empty-block" wx:elif="{{errorText}}">{{errorText}}</view>
+
+  <block wx:else>
+    <view class="stat-grid">
+      <view class="stat-card" bindtap="goHistory">
+        <text class="stat-label">历史点歌</text>
+        <text class="stat-num">{{stats.history}}</text>
+      </view>
+      <view class="stat-card" bindtap="goQueue">
+        <text class="stat-label">待唱队列</text>
+        <text class="stat-num">{{stats.waiting}}</text>
+      </view>
+      <view class="stat-card" bindtap="goSongs">
+        <text class="stat-label">曲库歌曲</text>
+        <text class="stat-num">{{stats.songs}}</text>
+      </view>
+      <view class="stat-card" bindtap="onToggleSinging">
+        <text class="stat-label">点歌状态</text>
+        <text class="stat-num small">{{closed ? '已暂停' : '开放中'}}</text>
+      </view>
+    </view>
+
+    <view class="entry-row">
+      <view class="entry" bindtap="goSongs">
+        <text class="entry-title">曲库</text>
+        <text class="entry-sub">新增 / 上下架</text>
+      </view>
+      <view class="entry" bindtap="goQueue">
+        <text class="entry-title">队列</text>
+        <text class="entry-sub">置顶 / 清空</text>
+      </view>
+      <view class="entry" bindtap="goUsers">
+        <text class="entry-title">用户</text>
+        <text class="entry-sub">额度 / 权限</text>
+      </view>
+      <view class="entry" bindtap="goSingers">
+        <text class="entry-title">我的歌单</text>
+        <text class="entry-sub">{{mySongCount}} 首会唱</text>
+      </view>
+    </view>
+
+    <view class="now-card">
+      <view class="now-top">
+        <text class="now-label">当前播放</text>
+        <text class="now-since" wx:if="{{nowPlaying}}">{{nowPlaying.since}} 开始</text>
+      </view>
+      <view wx:if="{{nowPlaying}}">
+        <text class="now-title">{{nowPlaying.title}}</text>
+        <text class="now-sub">{{nowPlaying.artist}} · {{nowPlaying.singer}} 点唱</text>
+        <view class="now-remark" wx:if="{{nowPlaying.remark}}">
+          <text class="now-remark-label">观众留言</text>
+          <text class="now-remark-text">「{{nowPlaying.remark}}」</text>
+        </view>
+      </view>
+      <text class="now-idle" wx:else>台上暂无歌曲，队列第一位待上台</text>
+      <button
+        class="btn btn-primary now-btn"
+        disabled="{{!nowPlaying && stats.waiting === 0}}"
+        bindtap="onAdvance"
+        loading="{{busy === 'advance'}}"
+      >切到下一首</button>
+    </view>
+
+    <view class="panel" wx:if="{{isSuperAdmin}}">
+      <view class="panel-row">
+        <view class="grow">
+          <text class="panel-title">打赏码</text>
+          <text class="panel-sub">用户端「我的」页展示，供来宾自愿打赏</text>
+        </view>
+      </view>
+
+      <view class="tip-row">
+        <view class="tip-item">
+          <image
+            class="tip-img"
+            wx:if="{{tipWechatQrcode}}"
+            src="{{tipWechatQrcode}}"
+            mode="aspectFit"
+            data-url="{{tipWechatQrcode}}"
+            bindtap="previewTipQrcode"
+          ></image>
+          <view class="tip-empty" wx:else bindtap="chooseTipQrcode" data-kind="wechat">+ 上传</view>
+          <text class="tip-label">个人微信二维码</text>
+          <button class="btn btn-ghost tip-btn" bindtap="chooseTipQrcode" data-kind="wechat" loading="{{tipUploading === 'wechat'}}">
+            {{tipWechatQrcode ? '更换' : '上传'}}
+          </button>
+        </view>
+        <view class="tip-item">
+          <image
+            class="tip-img"
+            wx:if="{{tipPayQrcode}}"
+            src="{{tipPayQrcode}}"
+            mode="aspectFit"
+            data-url="{{tipPayQrcode}}"
+            bindtap="previewTipQrcode"
+          ></image>
+          <view class="tip-empty" wx:else bindtap="chooseTipQrcode" data-kind="pay">+ 上传</view>
+          <text class="tip-label">收款码</text>
+          <button class="btn btn-ghost tip-btn" bindtap="chooseTipQrcode" data-kind="pay" loading="{{tipUploading === 'pay'}}">
+            {{tipPayQrcode ? '更换' : '上传'}}
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <view class="entry-row" wx:if="{{isSuperAdmin}}">
+      <view class="entry entry-wide" bindtap="goLogs">
+        <text class="entry-title">操作日志</text>
+        <text class="entry-sub">点歌 / 删歌 / 权限变更全留痕</text>
+      </view>
+    </view>
+
+    <view class="notice-card" wx:if="{{notice || noticeEditing}}">
+      <view class="notice-head">
+        <text class="notice-label">全场公告</text>
+        <text class="notice-edit" bindtap="openNoticeEdit">{{noticeEditing ? '取消' : '编辑'}}</text>
+      </view>
+      <textarea
+        wx:if="{{noticeEditing}}"
+        class="notice-input"
+        value="{{noticeDraft}}"
+        maxlength="120"
+        placeholder="输入公告内容，最多 120 字"
+        placeholder-class="search-ph"
+        bindinput="onNoticeInput"
+      ></textarea>
+      <text class="notice-text" wx:else>{{notice}}</text>
+      <view class="notice-actions" wx:if="{{noticeEditing}}">
+        <button class="btn btn-ghost notice-btn" bindtap="cancelNoticeEdit">取消</button>
+        <button class="btn btn-primary notice-btn" bindtap="saveNotice" loading="{{busy === 'notice'}}">保存公告</button>
+      </view>
+    </view>
+  </block>
+</view>
+
+<tab-bar tabs="{{tabsBar}}" current="home" theme="admin" themeClass="{{themeClass}}"></tab-bar>
+<modal id="g-modal" themeClass="{{themeClass}}" />

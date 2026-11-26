@@ -1,0 +1,126 @@
+<view class="page-body {{themeClass}}">
+  <view class="head">
+    <view class="grow">
+      <text class="head-title">大厅队列</text>
+      <text class="head-sub">{{closed ? '点歌已暂停' : '全场实时同步'}} {{updatedAt ? '· ' + updatedAt + ' 更新' : ''}}</text>
+    </view>
+    <view class="count-box">
+      <text class="count-num">{{waiting.length}}</text>
+      <text class="count-label">首待唱</text>
+    </view>
+  </view>
+
+  <view class="empty-block" wx:if="{{loading && waiting.length === 0}}">正在同步队列…</view>
+  <view class="empty-block" wx:elif="{{errorText}}">{{errorText}}</view>
+
+  <block wx:else>
+    <view class="stage" wx:if="{{nowPlaying}}" bindtap="openLyric">
+      <view class="stage-top">
+        <view class="eq">
+          <view class="bar bar1"></view>
+          <view class="bar bar2"></view>
+          <view class="bar bar3"></view>
+          <view class="bar bar4"></view>
+        </view>
+        <text class="stage-tag">正在演唱</text>
+        <text class="stage-since">{{nowPlaying.since}} 开始</text>
+      </view>
+      <text class="stage-title">{{nowPlaying.title}}</text>
+      <text class="stage-artist">{{nowPlaying.artist}}</text>
+      <view class="stage-foot">
+        <text class="stage-singer">{{nowPlaying.singer}} 点唱</text>
+        <text class="stage-singer" wx:if="{{nowPlaying.singerName}}">· {{nowPlaying.singerName}} 演唱</text>
+        <text class="lyric-entry">看歌词 ›</text>
+      </view>
+      <!-- 观众留言：独立一行，超长时可点开看全文 -->
+      <view class="stage-remark" wx:if="{{nowPlaying.remark}}" catchtap="toggleRemark">
+        <text class="stage-remark-text {{remarkExpanded ? '' : 'stage-remark-clamp'}}">「{{nowPlaying.remark}}」</text>
+        <text class="stage-remark-toggle" wx:if="{{nowPlaying.remark.length > 20}}">{{remarkExpanded ? '收起' : '展开'}}</text>
+      </view>
+    </view>
+
+    <view class="stage stage-idle" wx:else>
+      <text class="idle-title">台上暂时空着</text>
+      <text class="idle-sub">点一首，让全场听见你</text>
+      <view class="idle-btn" bindtap="goSongs">去点歌</view>
+    </view>
+
+    <view class="list-head">
+      <text class="section-title">排队中</text>
+      <text class="muted">按顺序依次上台</text>
+    </view>
+
+    <view class="empty-block" wx:if="{{waiting.length === 0}}">还没有人排队，你可以是第一个</view>
+
+    <view class="queue-list" wx:else>
+      <view class="row-item {{item.isMine ? 'row-mine' : ''}}" wx:for="{{waiting}}" wx:key="id">
+        <text class="order">{{item.order}}</text>
+        <view class="grow">
+          <view class="title-line">
+            <text class="q-title ellipsis">{{item.title}}</text>
+            <text class="mine-tag" wx:if="{{item.isMine}}">我点的</text>
+            <text class="paid-tag" wx:if="{{item.paid}}">已付费</text>
+          </view>
+          <text class="q-sub ellipsis">{{item.singerName ? item.singerName + ' 演唱 · ' : ''}}{{item.artist}} · {{item.singer}}{{item.remark ? ' · ' + item.remark : ''}}</text>
+        </view>
+        <view class="right-slot">
+          <text class="wait-text">{{item.waitText}}</text>
+          <text
+            class="cancel"
+            wx:if="{{item.isMine}}"
+            data-id="{{item.id}}"
+            data-title="{{item.title}}"
+            data-paid="{{item.paid ? '1' : '0'}}"
+            catchtap="onCancel"
+          >取消</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="tip">队列每 20 秒自动刷新，下拉可立即同步</view>
+  </block>
+
+  <!-- 歌词浮层：点「正在演唱」卡片打开。放在 page-body 内，才能继承当前主题变量 -->
+  <view class="lyric-mask" wx:if="{{lyricVisible}}" catchtap="closeLyric" catchtouchmove="noop">
+    <view class="lyric-sheet" catchtap="noop">
+      <view class="lyric-bar"></view>
+      <view class="lyric-head">
+        <view class="grow">
+          <text class="lyric-title ellipsis">{{lyricTitle}}</text>
+          <text class="lyric-sub ellipsis">{{lyricArtist}}</text>
+        </view>
+        <view class="lyric-close" catchtap="closeLyric">收起</view>
+      </view>
+
+      <view class="lyric-body">
+        <view class="lyric-tip" wx:if="{{lyricLoading}}">正在找歌词…</view>
+        <view class="lyric-tip" wx:elif="{{lyricError}}">{{lyricError}}</view>
+        <view class="lyric-tip" wx:elif="{{lyricLines.length === 0}}">这首歌暂时没有歌词</view>
+        <scroll-view
+          wx:else
+          class="lyric-scroll"
+          scroll-y
+          scroll-into-view="{{lyricScrollTo}}"
+          scroll-with-animation
+          enhanced
+          show-scrollbar="{{false}}"
+        >
+          <view class="lyric-pad"></view>
+          <view
+            class="lyric-line {{index === lyricActive ? 'lyric-line-on' : ''}}"
+            wx:for="{{lyricLines}}"
+            wx:key="t"
+            id="ly-{{index}}"
+          >
+            <text class="lyric-text">{{item.text}}</text>
+            <text class="lyric-tr" wx:if="{{item.tr}}">{{item.tr}}</text>
+          </view>
+          <view class="lyric-pad"></view>
+        </scroll-view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<tab-bar tabs="{{tabs}}" current="queue" theme="user" themeClass="{{themeClass}}"></tab-bar>
+<modal id="g-modal" themeClass="{{themeClass}}" />

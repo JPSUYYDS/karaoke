@@ -1,0 +1,55 @@
+<view class="page-body {{themeClass}}">
+  <view class="head">
+    <view class="grow">
+      <text class="head-title">操作日志</text>
+      <text class="head-sub">共 {{total}} 条 · 全场操作留痕</text>
+    </view>
+  </view>
+
+  <view class="search">
+    <input
+      class="search-input"
+      value="{{keyword}}"
+      placeholder="搜索歌名 / 用户名 / 内容"
+      placeholder-class="search-ph"
+      confirm-type="search"
+      bindinput="onKeyword"
+    />
+    <text class="search-clear" wx:if="{{keyword}}" bindtap="onClearKeyword">清除</text>
+  </view>
+
+  <scroll-view class="filter" scroll-x show-scrollbar="{{false}}">
+    <view
+      class="filter-chip {{action === '' ? 'filter-chip-on' : ''}}"
+      data-action=""
+      bindtap="onFilter"
+    >全部</view>
+    <view
+      class="filter-chip {{action === item.key ? 'filter-chip-on' : ''}}"
+      wx:for="{{actionKeys}}"
+      wx:key="*this"
+      data-action="{{item}}"
+      bindtap="onFilter"
+    >{{actionLabels[item]}}</view>
+  </scroll-view>
+
+  <view class="empty-block" wx:if="{{loading}}">正在加载日志…</view>
+  <view class="empty-block" wx:elif="{{errorText}}">{{errorText}}</view>
+  <view class="empty-block" wx:elif="{{items.length === 0}}">还没有操作记录</view>
+
+  <view class="log" wx:for="{{items}}" wx:key="id">
+    <view class="log-top">
+      <text class="log-action">{{item.actionLabel}}</text>
+      <text class="log-time">{{item.timeText}}</text>
+    </view>
+    <text class="log-target" wx:if="{{item.target}}">{{item.target}}</text>
+    <text class="log-detail" wx:if="{{item.detail}}">{{item.detail}}</text>
+    <text class="log-actor">{{item.actorName}}</text>
+  </view>
+
+  <view class="load-more" wx:if="{{!loading && items.length > 0}}">
+    {{loadingMore ? '加载中…' : (noMore ? '已到底' : '上拉加载更多')}}
+  </view>
+</view>
+
+<tab-bar tabs="{{tabsBar}}" current="users" theme="admin" themeClass="{{themeClass}}"></tab-bar>

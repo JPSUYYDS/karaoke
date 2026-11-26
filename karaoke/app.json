@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/queue/queue",
+    "pages/mine/mine",
+    "pages/song/song",
+    "pages/login/login",
+    "pages/admin/home/home",
+    "pages/admin/songs/songs",
+    "pages/admin/queue/queue",
+    "pages/admin/users/users",
+    "pages/admin/singers/singers",
+    "pages/admin/logs/logs",
+    "pages/admin/history/history"
+  ],
+  "window": {
+    "navigationBarTitleText": "大厅点歌",
+    "navigationBarBackgroundColor": "#100d12",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#100d12",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "usingComponents": {
+    "modal": "/components/modal/modal"
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

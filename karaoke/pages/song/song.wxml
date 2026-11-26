@@ -1,0 +1,63 @@
+<view class="page-body {{themeClass}}">
+  <view class="empty-block" wx:if="{{loading}}">正在读取歌曲…</view>
+  <view class="empty-block" wx:elif="{{errorText}}">{{errorText}}</view>
+
+  <block wx:elif="{{song}}">
+    <view class="hero">
+      <view class="hero-cover">
+        <text class="hero-initial">{{song.initial}}</text>
+      </view>
+      <text class="hero-title">{{song.title}}</text>
+      <text class="hero-artist">{{song.artist}}</text>
+      <view class="hero-meta">
+        <text class="meta-item">{{song.category}}</text>
+        <view class="meta-divider"></view>
+        <text class="meta-item">{{song.durationText}}</text>
+        <view class="meta-divider"></view>
+        <text class="meta-item">{{song.playCount}} 次点唱</text>
+      </view>
+    </view>
+
+    <view class="closed-tip" wx:if="{{closed}}">
+      <text>管理员已暂停点歌，暂时无法提交</text>
+    </view>
+
+    <singer-bar
+      singers="{{singers}}"
+      value="{{singerId}}"
+      label="指定由谁演唱"
+      bind:change="onSingerChange"
+    ></singer-bar>
+
+    <view class="singer-note {{singerKnown ? '' : 'singer-note-warn'}}" wx:if="{{singerId && singerNote}}">
+      {{singerNote}}
+    </view>
+
+    <view class="remark-card">
+      <text class="remark-label">给主持人留句话（选填）</text>
+      <textarea
+        class="remark-input"
+        value="{{remark}}"
+        placeholder="例如：帮朋友过生日 / 想合唱"
+        placeholder-class="remark-ph"
+        maxlength="60"
+        bindinput="onRemark"
+      />
+      <text class="remark-count">{{remark.length}}/60</text>
+    </view>
+
+    <view class="quota-line">
+      <text class="quota-text">{{unlimited ? '管理员不限点歌次数' : '今日剩余点歌次数 ' + remaining + ' 次'}}</text>
+    </view>
+
+    <button
+      class="btn btn-primary submit"
+      bindtap="onSubmit"
+      loading="{{submitting}}"
+      disabled="{{submitting || closed || (!unlimited && remaining <= 0)}}"
+    >{{closed ? '暂停点歌中' : (unlimited ? '确认点歌' : (remaining <= 0 ? '今日次数已用完' : '确认点歌'))}}</button>
+
+    <button class="btn btn-ghost back" bindtap="goBack">再挑一首</button>
+  </block>
+</view>
+<modal id="g-modal" themeClass="{{themeClass}}" />

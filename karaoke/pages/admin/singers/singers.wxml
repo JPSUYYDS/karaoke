@@ -1,0 +1,120 @@
+<view class="page-body {{themeClass}}">
+  <view class="head">
+    <view class="grow">
+      <text class="head-title">我的歌单</text>
+      <text class="head-sub">已收录 {{total}} 首 · 用户点歌时据此判断你会不会唱</text>
+    </view>
+    <view class="add-btn" bindtap="openManual">手动添加</view>
+  </view>
+
+  <view class="search">
+    <view class="search-icon"></view>
+    <input
+      class="search-input"
+      value="{{keyword}}"
+      placeholder="搜索歌名 / 歌手，从曲库加入"
+      placeholder-class="search-ph"
+      confirm-type="search"
+      bindinput="onKeyword"
+    />
+    <text class="search-clear" wx:if="{{keyword}}" bindtap="onClearKeyword">清除</text>
+  </view>
+
+  <view class="empty-block" wx:if="{{loading && songs.length === 0}}">正在读取歌单…</view>
+  <view class="empty-block" wx:elif="{{errorText}}">{{errorText}}</view>
+
+  <block wx:else>
+    <!-- 搜索时的可加入结果 -->
+    <block wx:if="{{keyword}}">
+      <view class="list-head">
+        <text class="section-title">曲库匹配</text>
+        <text class="muted">{{library.length}} 首</text>
+      </view>
+      <view class="empty-block small" wx:if="{{searching}}">正在搜索…</view>
+      <view class="empty-block small" wx:elif="{{library.length === 0}}">曲库里没有匹配的歌</view>
+      <view class="row" wx:for="{{library}}" wx:key="songId">
+        <view class="grow">
+          <text class="row-title ellipsis">{{item.title}}</text>
+          <text class="row-sub ellipsis">{{item.artist}} · 本地曲库</text>
+        </view>
+        <view
+          class="act {{item.added ? 'act-done' : ''}}"
+          data-id="{{item.songId}}"
+          data-title="{{item.title}}"
+          data-added="{{item.added}}"
+          bindtap="onAddLocal"
+        >{{item.added ? '已在歌单' : '加入'}}</view>
+      </view>
+
+      <view class="list-head" wx:if="{{online.length > 0}}">
+        <text class="section-title">在线曲库</text>
+        <text class="muted">{{online.length}} 首</text>
+      </view>
+      <view class="row" wx:for="{{online}}" wx:key="sourceId">
+        <view class="grow">
+          <text class="row-title ellipsis">{{item.title}}</text>
+          <text class="row-sub ellipsis">{{item.artist}} · 在线曲库</text>
+        </view>
+        <view
+          class="act {{item.added ? 'act-done' : ''}}"
+          data-source="{{item.sourceId}}"
+          data-title="{{item.title}}"
+          data-artist="{{item.artist}}"
+          data-added="{{item.added}}"
+          bindtap="onAddOnline"
+        >{{item.added ? '已在歌单' : '加入'}}</view>
+      </view>
+
+      <view class="divider"></view>
+    </block>
+
+    <view class="list-head">
+      <text class="section-title">歌单内{{keyword ? '匹配' : ''}}</text>
+      <text class="muted">{{songs.length}} 首</text>
+    </view>
+
+    <view class="empty-block" wx:if="{{songs.length === 0}}">
+      {{keyword ? '歌单里没有匹配的歌' : '歌单还是空的，搜索歌名把你会唱的歌加进来'}}
+    </view>
+
+    <view class="row" wx:for="{{songs}}" wx:key="id">
+      <view class="grow">
+        <text class="row-title ellipsis">{{item.title}}</text>
+        <text class="row-sub ellipsis">{{item.artist}} · 加入于 {{item.added}}</text>
+      </view>
+      <view class="act act-danger" data-id="{{item.id}}" data-title="{{item.title}}" bindtap="onRemove">移除</view>
+    </view>
+
+    <view class="foot-tip" wx:if="{{!keyword && songs.length > 0}}" bindtap="onClearAll">
+      清空整个歌单
+    </view>
+    <view class="foot-tip plain" wx:else>
+      用户点了你没收录的歌时，会先提示「你可能不会唱」，用户确认后仍可点
+    </view>
+  </block>
+
+  <view class="mask" wx:if="{{manualMode}}" bindtap="closeManual"></view>
+  <view class="manual-panel" wx:if="{{manualMode}}">
+    <view class="manual-title">手动添加</view>
+    <view class="manual-desc">曲库和在线曲库都搜不到？直接填歌名</view>
+    <input
+      class="manual-input"
+      value="{{manualTitle}}"
+      placeholder="歌名（必填）"
+      placeholder-class="search-ph"
+      bindinput="onManualTitle"
+    />
+    <input
+      class="manual-input"
+      value="{{manualArtist}}"
+      placeholder="原唱歌手（选填）"
+      placeholder-class="search-ph"
+      bindinput="onManualArtist"
+    />
+    <view class="manual-actions">
+      <button class="btn btn-ghost" bindtap="closeManual">取消</button>
+      <button class="btn btn-primary" bindtap="submitManual" loading="{{busy === 'add'}}">加入歌单</button>
+    </view>
+  </view>
+</view>
+<modal id="g-modal" themeClass="{{themeClass}}" />

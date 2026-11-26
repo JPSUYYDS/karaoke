@@ -1,0 +1,82 @@
+.modal-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal-box {
+  width: 600rpx;
+  padding: 52rpx 40rpx 0;
+  border-radius: 44rpx;
+  background: var(--bg-card);
+  border: 1rpx solid var(--border);
+  box-shadow: 0 24rpx 80rpx rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.modal-title {
+  display: block;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.modal-content {
+  display: block;
+  margin-top: 22rpx;
+  padding-bottom: 40rpx;
+  text-align: center;
+  font-size: 27rpx;
+  line-height: 1.6;
+  color: var(--fg-sub);
+}
+
+.modal-actions {
+  display: flex;
+  align-items: stretch;
+  margin: 0 -40rpx;
+  border-top: 1rpx solid var(--border);
+}
+
+.modal-btn {
+  flex: 1;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  color: var(--fg);
+  background: transparent;
+}
+
+.modal-btn:active {
+  background: var(--surface-soft);
+}
+
+.modal-btn-cancel {
+  color: var(--fg-sub);
+}
+
+.modal-btn-confirm {
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+.modal-btn-danger {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.modal-divider {
+  width: 1rpx;
+  align-self: stretch;
+  background: var(--border);
+}

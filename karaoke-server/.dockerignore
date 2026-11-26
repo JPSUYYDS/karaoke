@@ -1,0 +1,21 @@
+node_modules
+npm-debug.log
+*.log
+
+# 数据目录：绝不能打进镜像（体积大且含生产数据）
+data
+uploads
+
+.env
+.env.*
+!.env.example
+
+.git
+.gitignore
+.DS_Store
+
+Dockerfile
+.dockerignore
+docker-compose.yml
+deploy
+README.md

@@ -1,0 +1,127 @@
+<view class="page-body {{themeClass}}">
+  <view class="topbar">
+    <view class="grow">
+      <view class="live-row">
+        <view class="live-dot"></view>
+        <text class="live-label">LIVE NOW</text>
+      </view>
+      <text class="brand">今夜点歌</text>
+      <view class="notice-wrap">
+        <view class="notice-track {{noticeLen > 18 ? 'notice-scroll' : ''}}">
+          <text class="notice-text">{{notice}}</text>
+          <text class="notice-text notice-dup" wx:if="{{noticeLen > 18}}">{{notice}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="quota-card" bindtap="goQueue">
+      <text class="quota-num">{{unlimited ? '∞' : remaining}}</text>
+      <text class="quota-label">{{quotaLabel}}</text>
+    </view>
+  </view>
+
+  <singer-bar
+    singers="{{singers}}"
+    value="{{singerId}}"
+    label="指定由谁演唱"
+    bind:change="onSingerChange"
+  ></singer-bar>
+
+  <view class="now-card" wx:if="{{nowPlaying}}" bindtap="goQueue">
+    <view class="now-left">
+      <text class="now-tag">正在演唱</text>
+      <text class="now-title ellipsis">{{nowPlaying.title}}</text>
+      <text class="now-sub">{{nowPlaying.artist}} · {{nowPlaying.singer}} 点</text>
+    </view>
+    <view class="now-right">
+      <text class="now-count">{{waitingCount}}</text>
+      <text class="now-count-label">首排队</text>
+    </view>
+  </view>
+
+  <view class="admin-entry" wx:if="{{isAdmin}}" bindtap="goAdmin">
+    <view class="admin-dot"></view>
+    <text class="admin-text">你是超级管理员，进入管理台</text>
+    <text class="admin-arrow">›</text>
+  </view>
+
+  <view class="search">
+    <view class="search-icon"></view>
+    <input
+      class="search-input"
+      value="{{keyword}}"
+      placeholder="搜索歌名 / 歌手"
+      placeholder-class="search-ph"
+      confirm-type="search"
+      bindinput="onKeyword"
+    />
+    <text class="search-clear" wx:if="{{keyword}}" bindtap="onClearKeyword">清除</text>
+  </view>
+
+  <scroll-view class="cats" scroll-x enable-flex show-scrollbar="{{false}}">
+    <view
+      class="cat {{item === activeCategory ? 'cat-on' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="*this"
+      data-category="{{item}}"
+      bindtap="onCategory"
+    >{{item}}</view>
+  </scroll-view>
+
+  <view class="list-head">
+    <text class="section-title">{{activeCategory === '全部' ? '热门点唱' : activeCategory}}</text>
+    <text class="muted">{{songs.length}} 首</text>
+  </view>
+
+  <view class="empty-block" wx:if="{{loading}}">正在加载曲库…</view>
+  <view class="empty-block" wx:elif="{{errorText}}">{{errorText}}</view>
+  <view class="empty-block" wx:elif="{{songs.length === 0 && onlineSongs.length === 0}}">
+    没有找到相关歌曲
+    <view class="manual-hint" bindtap="openManual">搜不到？手动输入歌名点歌 ›</view>
+  </view>
+
+  <view class="song-list" wx:else>
+    <view class="song" wx:for="{{songs}}" wx:key="id" data-id="{{item.id}}" bindtap="goSong">
+      <view class="cover" style="background: {{item.coverColor}}">
+        <text class="cover-text">{{item.initial}}</text>
+      </view>
+      <view class="grow">
+        <text class="song-title ellipsis">{{item.title}}</text>
+        <text class="song-sub ellipsis">{{item.artist}} · {{item.category}} · {{item.durationText}}</text>
+      </view>
+      <view class="pick">点歌</view>
+    </view>
+
+    <view class="online-head" wx:if="{{onlineSongs.length > 0}}">
+      <text class="section-title">在线曲库</text>
+      <text class="muted">{{onlineSongs.length}} 首</text>
+    </view>
+    <view class="song" wx:for="{{onlineSongs}}" wx:key="id" data-id="{{item.id}}" bindtap="pickOnline">
+      <view class="cover" style="background: {{item.coverColor || '#7b5cff'}}">
+        <text class="cover-text">{{item.initial}}</text>
+      </view>
+      <view class="grow">
+        <text class="song-title ellipsis">{{item.title}}</text>
+        <text class="song-sub ellipsis">{{item.artist}} · 在线曲库</text>
+      </view>
+      <view class="pick">点歌</view>
+    </view>
+  </view>
+
+  <view class="manual-entry" bindtap="openManual">搜不到想唱的歌？手动点歌 ›</view>
+
+  <view class="mask" wx:if="{{manualMode}}" bindtap="closeManual"></view>
+  <view class="manual-panel" wx:if="{{manualMode}}">
+    <view class="manual-title">手动点歌</view>
+    <view class="manual-desc">本地和在线曲库都没搜到？直接输入歌名点歌</view>
+    <view class="manual-singer">{{singerName ? '指定 ' + singerName + ' 演唱' : '未指定歌手，由现场安排'}}</view>
+    <input class="manual-input" value="{{manualTitle}}" placeholder="歌名（必填）" placeholder-class="search-ph" bindinput="onManualTitle" />
+    <input class="manual-input" value="{{manualArtist}}" placeholder="歌手（选填）" placeholder-class="search-ph" bindinput="onManualArtist" />
+    <view class="manual-actions">
+      <button class="btn btn-ghost" bindtap="closeManual">取消</button>
+      <button class="btn btn-primary" bindtap="submitManual">点歌</button>
+    </view>
+  </view>
+</view>
+
+<tab-bar tabs="{{tabs}}" current="songs" theme="user" themeClass="{{themeClass}}"></tab-bar>
+<modal id="g-modal" themeClass="{{themeClass}}" />

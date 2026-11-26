@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "曲库管理",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "tab-bar": "/components/tab-bar/tab-bar"
+  }
+}

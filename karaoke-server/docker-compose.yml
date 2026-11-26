@@ -1,0 +1,51 @@
+services:
+  api:
+    build:
+      context: .
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:22-alpine}
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmmirror.com}
+    restart: unless-stopped
+    # 加入共享网络，通过容器名 postgres 直连通用数据库（.env 里 DATABASE_URL 主机名写 postgres）
+    networks:
+      - shared-postgres
+    ports:
+      - "127.0.0.1:3000:3000"
+    # 用户上传的头像目录，同样落在宿主机
+    # 目录属主必须是 uid 1000（容器内 node 用户），镜像里的 chown 会被 bind mount 覆盖。
+    # 出现 EACCES: permission denied, open '/app/uploads/...' 时执行：
+    #   sudo chown -R 1000:1000 /data/karaoke/uploads && sudo chmod 755 /data/karaoke/uploads
+    volumes:
+      - /data/karaoke/uploads:/app/uploads
+      # 微信支付证书（用 WXPAY_PRIVATE_KEY_PATH / WXPAY_PUBLIC_KEY_PATH 时放这里）
+      # 宿主机目录：/data/karaoke/certs/apiclient_key.pem、pub_key.pem
+      - /data/karaoke/certs:/app/certs:ro
+      # 配置文件挂载进容器，启动时由 dotenv 读取（改 /data/karaoke/.env 后 docker restart api 即生效，无需重建镜像）
+      - /data/karaoke/.env:/app/.env:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # 一次性任务：npm run migrate 的容器版
+  # 用法：docker compose run --rm migrate
+  migrate:
+    build:
+      context: .
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:22-alpine}
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmmirror.com}
+    networks:
+      - shared-postgres
+    # 迁移脚本也要读配置，同样挂载 .env
+    volumes:
+      - /data/karaoke/.env:/app/.env:ro
+    command: ["node", "scripts/migrate.js"]
+    profiles: ["tools"]
+
+# 常驻共享网络，不依附本 compose 项目（external）
+networks:
+  shared-postgres:
+    external: true

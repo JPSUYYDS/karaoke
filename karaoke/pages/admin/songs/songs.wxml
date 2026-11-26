@@ -1,0 +1,114 @@
+<view class="page-body {{themeClass}}">
+  <view class="head">
+    <view class="grow">
+      <text class="head-title">曲库管理</text>
+      <text class="head-sub">共 {{total}} 首 · 上架 {{online}} 首</text>
+    </view>
+    <view class="add-btn" bindtap="openForm">新增</view>
+  </view>
+
+  <view class="search">
+    <view class="search-icon"></view>
+    <input
+      class="search-input"
+      value="{{keyword}}"
+      placeholder="搜索歌名 / 歌手"
+      placeholder-class="search-ph"
+      bindinput="onKeyword"
+    />
+  </view>
+
+  <view class="empty-block" wx:if="{{loading}}">正在加载曲库…</view>
+  <view class="empty-block" wx:elif="{{errorText}}">{{errorText}}</view>
+  <view class="empty-block" wx:elif="{{songs.length === 0}}">曲库还是空的，先添加第一首歌</view>
+
+  <view class="list" wx:else>
+    <view class="song" wx:for="{{songs}}" wx:key="id">
+      <view class="grow">
+        <view class="title-line">
+          <text class="song-title ellipsis">{{item.title}}</text>
+          <text class="pill {{item.online ? 'pill-gold' : 'pill-gray'}}">{{item.online ? '已上架' : '已下架'}}</text>
+        </view>
+        <text class="song-sub">{{item.artist}} · {{item.category}} · {{item.durationText}} · {{item.playCount}} 次</text>
+      </view>
+      <view class="ops">
+        <view
+          class="op"
+          data-id="{{item.id}}"
+          data-online="{{item.online}}"
+          bindtap="onToggle"
+        >{{item.online ? '下架' : '上架'}}</view>
+        <view
+          class="op op-danger"
+          data-id="{{item.id}}"
+          data-title="{{item.title}}"
+          bindtap="onDelete"
+        >删除</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="mask" wx:if="{{showForm}}" bindtap="closeForm">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet-head">
+      <text class="sheet-title">新增歌曲</text>
+      <text class="sheet-close" bindtap="closeForm">关闭</text>
+    </view>
+
+    <view class="field">
+      <text class="field-label">歌名</text>
+      <input
+        class="field-input"
+        value="{{form.title}}"
+        placeholder="必填"
+        placeholder-class="field-ph"
+        data-field="title"
+        bindinput="onFormInput"
+      />
+    </view>
+
+    <view class="field">
+      <text class="field-label">歌手</text>
+      <input
+        class="field-input"
+        value="{{form.artist}}"
+        placeholder="选填"
+        placeholder-class="field-ph"
+        data-field="artist"
+        bindinput="onFormInput"
+      />
+    </view>
+
+    <view class="field">
+      <text class="field-label">时长（秒）</text>
+      <input
+        class="field-input"
+        value="{{form.duration}}"
+        type="number"
+        placeholder="240"
+        placeholder-class="field-ph"
+        data-field="duration"
+        bindinput="onFormInput"
+      />
+    </view>
+
+    <view class="field">
+      <text class="field-label">分类</text>
+      <view class="chip-row">
+        <view
+          class="chip {{form.category === item ? 'chip-on' : ''}}"
+          wx:for="{{categories}}"
+          wx:key="*this"
+          data-category="{{item}}"
+          bindtap="onPickCategory"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <button class="btn btn-primary save-btn" bindtap="onSave" loading="{{saving}}" disabled="{{saving}}">保存并上架</button>
+  </view>
+</view>
+
+<tab-bar tabs="{{tabsBar}}" current="songs" theme="admin" themeClass="{{themeClass}}"></tab-bar>
+<modal id="g-modal" themeClass="{{themeClass}}" />

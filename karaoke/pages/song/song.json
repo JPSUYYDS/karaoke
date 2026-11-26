@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "点歌确认",
+  "usingComponents": {
+    "singer-bar": "/components/singer-bar/singer-bar"
+  }
+}
